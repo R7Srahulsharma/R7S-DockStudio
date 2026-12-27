@@ -1,0 +1,12 @@
+const assert=require("node:assert/strict"),fs=require("node:fs"),vm=require("node:vm"),path=require("node:path");
+const context={};vm.createContext(context);
+vm.runInContext(fs.readFileSync(path.join(__dirname,"../static/scientific.js"),"utf8"),context);
+let labels=[],bars=0,dots=0;
+const ctx={fillRect:()=>bars++,fillText:(s)=>labels.push(String(s)),beginPath:()=>{},lineTo:()=>{},moveTo:()=>{},stroke:()=>{},save:()=>{},restore:()=>{},translate:()=>{},rotate:()=>{},arc:()=>dots++,fill:()=>{}};
+const cv={width:1200,height:640,getContext:()=>ctx};
+context.plotNative(cv,[{cluster:1,population:10},{cluster:2,population:5}],"cluster","population","Cluster","Run population","bar");
+assert.ok(bars>=3&&labels.includes("Run population"));
+context.plotNative(cv,[{run:1,score:-8},{run:2,score:-5}],"run","score","GA run","Binding score","point");
+assert.equal(dots,2);assert.ok(labels.includes("Binding score"));
+context.plotNative(cv,[],"run","score","","","point");assert.ok(labels.includes("No verified data recovered"));
+console.log("Native chart rendering smoke tests passed.");
