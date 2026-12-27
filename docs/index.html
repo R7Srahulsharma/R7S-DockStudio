@@ -4,18 +4,32 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>R7S DockStudio | Local molecular docking research software</title>
 <meta name="description" content="R7S DockStudio automates molecular docking, binding-site discovery and native AutoDock Vina and AutoDock4 result analysis on your own computer.">
+<link rel="canonical" href="https://r7srahulsharma.github.io/R7S-DockStudio/">
+<script>
+(function () {
+  try {
+    var url = new URL(window.location.href);
+    var tracking = Array.from(url.searchParams.keys()).filter(function (key) { return /^utm_/i.test(key); });
+    if (tracking.length) {
+      tracking.forEach(function (key) { url.searchParams.delete(key); });
+      window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
+    }
+  } catch (_) { /* Keep the page usable if history replacement is unavailable. */ }
+})();
+</script>
 <style>
 :root{color-scheme:dark;--bg:#0b1420;--panel:#132333;--line:#273749;--fg:#eef5fb;--muted:#a7bcce;--accent:#4edbc3}*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,sans-serif;background:var(--bg);color:var(--fg)}main{max-width:1080px;margin:auto;padding:48px 24px 72px}nav{display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid var(--line);padding-bottom:20px}nav strong{letter-spacing:.04em}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}.hero{padding:68px 0 36px;max-width:780px}h1{font-size:clamp(38px,7vw,70px);line-height:1.05;letter-spacing:-.048em;margin:12px 0 24px}h2{margin-top:36px;letter-spacing:-.025em}p{color:var(--muted)}.version{font-size:13px;color:var(--accent)}.links{display:flex;flex-wrap:wrap;gap:12px;margin:25px 0}.primary,.secondary{display:inline-block;border-radius:9px;padding:12px 17px;font-weight:650}.primary{background:var(--accent);color:#0b1420}.secondary{border:1px solid var(--line)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:14px}.panel{background:var(--panel);border:1px solid var(--line);padding:21px;border-radius:12px}.panel h3{margin:0 0 6px;font-size:19px}.panel p{margin:0}pre{overflow:auto;padding:18px;background:#08101b;border:1px solid var(--line);border-radius:10px}footer{border-top:1px solid var(--line);margin-top:42px;padding-top:20px;color:var(--muted);font-size:14px}
 </style>
 </head><body><main>
 <nav><strong>R7S DockStudio</strong><a href="https://github.com/R7Srahulsharma/R7S-DockStudio">Repository</a></nav>
-<section class="hero"><span class="version">v0.3.1-alpha · Research software</span><h1>Molecular docking on your own computer.</h1><p>Automate receptor preparation, binding-site discovery, native AutoDock Vina and AutoDock4 calculations, molecular visualization and reproducible research exports.</p><div class="links"><a class="primary" href="https://github.com/R7Srahulsharma/R7S-DockStudio/releases">Download releases</a><a class="secondary" href="https://github.com/R7Srahulsharma/R7S-DockStudio/blob/main/docs/INSTALLATION.md">Installation guide</a></div></section>
+<section class="hero"><span class="version">v0.3.1-alpha · Research software</span><h1>Molecular docking on your own computer.</h1><p>Automate receptor preparation, binding-site discovery, native AutoDock Vina and AutoDock4 calculations, molecular visualization and reproducible research exports.</p><div class="links"><a class="primary" href="https://github.com/R7Srahulsharma/R7S-DockStudio/releases/download/v0.3.1-alpha/R7S-DockStudio-v0.3.1-alpha.zip">Download v0.3.1-alpha ZIP</a><a class="secondary" href="https://github.com/R7Srahulsharma/R7S-DockStudio/releases/tag/v0.3.1-alpha">Release details</a><a class="secondary" href="https://github.com/R7Srahulsharma/R7S-DockStudio/blob/main/docs/INSTALLATION.md">Installation guide</a></div></section>
 <section class="grid">
 <div class="panel"><h3>Native engines</h3><p>Independent Vina and AutoDock4 calculations with original DLG, GLG, grid maps and parameter files.</p></div>
 <div class="panel"><h3>Automatic preparation</h3><p>Reviewed ligand chemistry, receptor diagnostics, bounded pocket screening and configurable search modes.</p></div>
 <div class="panel"><h3>Pose analysis</h3><p>Coordinate-based molecular viewer, residue contacts, geometric hydrogen-bond candidates and reference redocking.</p></div>
 <div class="panel"><h3>Reproducible exports</h3><p>Native output integrity audit, recorded settings, seeds, per-run energies and grouped ZIP downloads.</p></div>
 </section>
+<p>Download not starting? Use the <a href="https://github.com/R7Srahulsharma/R7S-DockStudio/blob/main/R7S-DockStudio-v0.3.1-alpha.zip">repository ZIP copy</a> and select the download button.</p>
 <h2>Install locally</h2><p>Target platform: Ubuntu 24.04 or Windows with WSL2, Python 3.12. Extract or clone the release into your Linux home directory, then follow the full installation guide for system prerequisites.</p>
 <pre>cd ~/R7S-DockStudio
 bash install-wsl.sh --with-ad4
