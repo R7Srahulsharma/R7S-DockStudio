@@ -1,0 +1,17 @@
+name: Scientific software tests
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements.txt pytest httpx
+      - run: python -m pip check
+      - run: python -m pytest -q
+      - run: node --check static/app.js && node --check static/cartoon.js && node --check static/scientific.js
+      - run: node tests/test_viewer.js && node tests/test_scientific_charts.js
