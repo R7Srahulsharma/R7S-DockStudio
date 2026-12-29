@@ -1,10 +1,14 @@
-# R7S DockStudio v0.3.1-alpha — public release candidate
+# R7S DockStudio v0.3.2-alpha — release candidate
 
-- New visible PDB ligand chemistry panel and local Inspect PDB endpoint. Authoritative SMILES template is preferred; full graph/element/bond count/formal state and specified stereo are checked. Coordinate-only inference is limited to explicitly hydrogenated 3D molecules with declared net formal charge and explicit user review. Heavy-atom-only PDB without a template is not silently converted. Exact PDB input fault in the user's prior local project has not yet been diagnosed; inspect its error logs if needed.
-- Server validates PDB chemistry before queuing a new job, and saves a chemistry JSON report on successful preparation. Prepared PDBQT route is unchanged.
-- Fresh isolated Ubuntu 24.04/WSL install instructions and optional portable AD4 setup. No new required Python dependencies. Existing installations use install-update.py and preserve .venv, tools, launcher, and data.
-- Public README, concise user guide, landing page, CI and citation metadata. No previous screenshots, user projects, credentials or dependency binaries shipped.
-- v0.3.0 native-output audit, DLG/GLG exports, reference redocking, optional PLIP, diagnostics, and visualization retained.
-- Research alpha. 29 offline tests passed; 4 real RDKit/Meeko chemistry tests were skipped in the current build executor (those dependencies unavailable). CI/local execution must verify actual conversion, full engine docking, reference redocking, and visual experience. Actual prior native DLG byte-preservation remains tested in the v0.3.0 record. See docs/INSTALLATION.md and docs/USER-GUIDE.md.
+## Changes
+- Conservative N-only incomplete C-terminal fragment repair, explicit modeled OXT and side-chain reconstruction where applicable. Preserve experimentally observed atom coordinates and audit the limited chemically equivalent atom-name exchanges. Reject ambiguous backbone/chemistry cases instead of silently deleting residues.
+- Add 26 terminal-repair regression tests. Include the updated scientific pilot validation and the transcribed revised pose-result table.
+- Restore public distribution files from v0.3.1-alpha (MIT LICENSE, upstream licensing notice, CI, fresh installer and portable launcher); version the update installer and preserve existing local launchers, dependencies and projects.
+- Native docking, ligand preparation and analysis code is unchanged from the maintainer's validated source except for application version metadata.
 
-- Project owner approved the MIT License; included LICENSE and separate upstream-dependency notice.
+## Validation
+- Maintainer's local patched installation: 26/26 patch regression tests and 3/3 fresh receptor-preparation tests; all 24 revised two-complex repeated case-seed evaluations yielded rank-1 RMSD ≤ 2 Å (mean 1.236 Å); top-five 24/24. Eight receptor hashes checked, eight selected native score matches and four selected AD4 attempts verified complete (80/80 runs).
+- Earlier failures and different preparation protocols are documented in [scientific pilot report](docs/R7S-DockStudio-Scientific-Pilot-Validation.md).
+- See [release package checks](docs/RELEASE-PACKAGE-CHECKS.md) for build-executor verification. The maintainer subsequently completed a fresh Ubuntu/WSL installation: 68 standard tests passed and the separately invoked native dual-engine smoke test passed in 14 seconds after virtual-environment activation. GitHub CI and public publication remain pending. This is a research alpha, not a comprehensive independent benchmark or experimental affinity predictor.
+- No new runtime dependencies; see [installation](docs/INSTALLATION.md).
+- Previous release notes: [v0.3.1-alpha](docs/RELEASE-NOTES-0.3.1.md).

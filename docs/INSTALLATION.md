@@ -28,7 +28,7 @@ bash install-wsl.sh --with-ad4
 bash start-local.sh
 ```
 
-The fresh installer expects Python 3.12, creates .venv inside the source folder, installs Core Vina/RDKit/Meeko/OpenMM/PDBFixer and app requirements, and runs pip check. It does not activate or change any Conda environment. The optional --with-ad4 flag downloads Ubuntu packages and extracts portable binaries under tools/ad4; it does not install them into system-wide paths. If you want Vina only, use bash install-wsl.sh (no flag). If a package is unavailable on your Ubuntu apt index, enable the official Ubuntu universe repository using your normal administrator procedure, or install AutoDock binaries independently from https://autodock.scripps.edu/download-autodock4/.
+The fresh installer expects Python 3.12, creates or reuses .venv inside the source folder, installs Core Vina/RDKit/Meeko/OpenMM/PDBFixer and app requirements, and runs pip check. It does not activate or change any Conda environment. The optional --with-ad4 flag downloads Ubuntu packages and extracts portable binaries under tools/ad4; it does not install them into system-wide paths. If you want Vina only, use bash install-wsl.sh (no flag). If a package is unavailable on your Ubuntu apt index, enable the official Ubuntu universe repository using your normal administrator procedure, or install AutoDock binaries independently from https://autodock.scripps.edu/download-autodock4/.
 
 Open http://127.0.0.1:8765 in a normal browser on the same computer, not a public website. Keep the terminal running. Navigate to Settings and check the installed engines. Ctrl+C stops the server; complete or cancel active DockStudio jobs first. Do not stop unrelated GROMACS jobs.
 
@@ -59,7 +59,7 @@ cd ~/R7S-DockStudio
 bash start-local.sh
 ```
 
-The installer backs up its changed source files, preserves .venv, local tools, launcher, and projects. Hard-refresh the browser. Use the fresh installer only for a missing or new .venv. New required packages may need an isolated .venv update if a future release documents one.
+The updater backs up its changed source files (including the installation script), preserves .venv, local tools, existing launchers, and projects. No packages are installed by the update. Hard-refresh the browser. Use the fresh installer only for a missing or new .venv. New required packages may need an isolated .venv update if a future release documents one.
 
 ## Troubleshooting
 
@@ -68,3 +68,16 @@ The installer backs up its changed source files, preserves .venv, local tools, l
 - PDB ligand: inspect the PDB ligand chemistry panel, provide the exact authoritative SMILES or use the all-atom charge/inference path. A PDB coordinate file alone may lack bond orders. Prefer SDF/MOL for reviewed chemistry or PDBQT prepared with the original tools.
 - Receptor preparation fails: find prepared/receptor_preparation.log in Research files. Do not automatically delete unknown residues; inspect missing atoms, metal/cofactor chemistry or use a reviewed receptor PDBQT.
 - If old assets remain, use Ctrl+F5.
+
+## Release smoke-test checklist
+
+On a clean Ubuntu 24.04 / Python 3.12 environment, install the release, check dependencies using `.venv/bin/python -m pip check`, start the app and verify v0.3.2-alpha in Settings. For development tests, install pytest and httpx into the dedicated app virtual environment, then run `.venv/bin/python -m pytest -q`. The opt-in native smoke test uses a reviewed public PDB input and is distinct from the completed pose-recovery pilot. To run it directly, activate the dedicated virtual environment before invoking pytest so the Meeko command-line tools are on PATH:
+
+```bash
+source .venv/bin/activate
+export PATH="$PWD/tools/ad4/usr/bin:$PATH"
+export DOCKSTUDIO_SMOKE_PROTEIN="/absolute/path/to/reviewed/protein.pdb"
+python -m pytest tests/test_native_smoke.py -v -s
+```
+
+If another local instance already occupies port 8765, a separate test instance may be launched after activation using `python -m uvicorn dockstudio.server:app --host 127.0.0.1 --port 8766`. Set DOCKSTUDIO_DATA to a separate directory for the test instance. Keep the service on loopback. See [release package checks](RELEASE-PACKAGE-CHECKS.md) for the maintainer's successful fresh installation and smoke-test record.

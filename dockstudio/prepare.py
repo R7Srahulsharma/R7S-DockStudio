@@ -53,17 +53,67 @@ def prepare_receptor(src,dest,settings,run):
         except RuntimeError:
             log=dest/"receptor_preparation.log"
             msg=log.read_text(errors="replace") if log.exists() else ""
-            if "Template matching failed" not in msg or not re.search(r"heavy_miss=[1-9][0-9]*",msg): raise
+            def missing_heavy(message):
+                return "Template matching failed" in message and bool(re.search(r"heavy_miss=[1-9][0-9]*",message))
+            if not missing_heavy(msg): raise
             shutil.copyfile(log,dest/"receptor_preparation_initial.log")
             shutil.copyfile(dest/"receptor_cleaned.pdb",dest/"receptor_before_repair.pdb")
-            report["warnings"].append("Missing heavy atoms detected; attempting side-chain repair. Review modeled positions.")
-            report["repair_report"]="receptor_repair.json"
-            write_json(dest/"protein_preparation.json",report)
-            run([sys.executable,Path(__file__).with_name("receptor_repair.py").resolve(),"receptor_before_repair.pdb","receptor_repaired.pdb","receptor_repair.json",str(settings.get("seed",42)),str(settings.get("cpu",2))],dest,"receptor_repair.log")
-            report["structural_repair"]=json.loads((dest/"receptor_repair.json").read_text())
-            write_json(dest/"protein_preparation.json",report)
-            meeko("receptor_repaired.pdb")
-            shutil.copyfile(dest/"receptor_repaired.pdb",dest/"receptor_cleaned.pdb")
+            def repair_sidechains(input_name, parameterize=True):
+                report["warnings"].append("Missing heavy atoms detected; attempting side-chain repair. Review modeled positions.")
+                report["repair_report"]="receptor_repair.json"
+                write_json(dest/"protein_preparation.json",report)
+                run([sys.executable,Path(__file__).with_name("receptor_repair.py").resolve(),input_name,"receptor_repaired.pdb","receptor_repair.json",str(settings.get("seed",42)),str(settings.get("cpu",2))],dest,"receptor_repair.log")
+                report["structural_repair"]=json.loads((dest/"receptor_repair.json").read_text())
+                write_json(dest/"protein_preparation.json",report)
+                if parameterize: meeko("receptor_repaired.pdb")
+                return "receptor_repaired.pdb"
+            from .terminal_repair import select_candidate, validate, digest
+            candidate=select_candidate(raw,clean,msg)
+            if candidate is None:
+                chosen=repair_sidechains("receptor_before_repair.pdb")
+            else:
+                retained, terminal_report=candidate
+                terminal_path=dest/"terminal_repair_report.json"
+                trimmed=dest/"receptor_terminal_trimmed.pdb"
+                trimmed.write_text("\n".join(retained)+"\nTER\nEND\n")
+                terminal_report["before_sha256"]=digest(dest/"receptor_before_repair.pdb")
+                terminal_report["trimmed_sha256"]=digest(trimmed)
+                report["terminal_repair_report"]=terminal_path.name
+                report["warnings"].extend(terminal_report["warnings"])
+                def save_terminal():
+                    write_json(terminal_path,terminal_report)
+                    report["terminal_repair"]=terminal_report
+                    write_json(dest/"protein_preparation.json",report)
+                save_terminal()
+                try:
+                    try:
+                        meeko(trimmed.name)
+                        chosen=trimmed.name
+                        shutil.copyfile(log,dest/"receptor_preparation_after_terminal_trim.log")
+                    except RuntimeError:
+                        trimmed_msg=log.read_text(errors="replace") if log.exists() else ""
+                        shutil.copyfile(log,dest/"receptor_preparation_after_terminal_trim.log")
+                        if not missing_heavy(trimmed_msg): raise
+                        chosen=repair_sidechains(trimmed.name,parameterize=False)
+                    # The initial Meeko pass is only a missing-side-chain diagnostic.
+                    # Explicitly construct OXT before final receptor parameterization.
+                    completed="receptor_terminal_completed.pdb"
+                    oxygen_report="terminal_oxygen_report.json"
+                    run([sys.executable,Path(__file__).with_name("terminal_repair.py").resolve(),"--complete-oxygen",chosen,completed,oxygen_report,json.dumps(terminal_report["new_terminal_residue"]),str(settings.get("seed",42)),str(settings.get("cpu",2))],dest,"terminal_oxygen.log")
+                    terminal_report["terminal_oxygen"]=json.loads((dest/oxygen_report).read_text())
+                    report["warnings"].append("New terminal OXT modeled explicitly before Meeko; not an experimentally observed atom.")
+                    save_terminal()
+                    chosen=completed
+                    meeko(chosen)
+                    terminal_report["quality_control"]=validate(trimmed,dest/chosen,dest/"receptor_hydrogenated.pdb",rec,terminal_report["new_terminal_residue"])
+                    terminal_report["status"]="passed_coordinate_and_terminal_checks"
+                    save_terminal()
+                except Exception as exc:
+                    terminal_report["status"]="failed"
+                    terminal_report["error"]=str(exc)
+                    save_terminal()
+                    raise
+            shutil.copyfile(dest/chosen,dest/"receptor_cleaned.pdb")
     atoms(rec)
     write_json(dest/"protein_preparation.json",report)
     return rec

@@ -14,7 +14,7 @@ BASE=Path(__file__).resolve().parents[1]
 DATA=Path(os.environ.get("DOCKSTUDIO_DATA",str(Path.home()/ "DockStudioProjects"))).expanduser().resolve()
 DATA.mkdir(parents=True,exist_ok=True)
 MAX_FILE=30*1024*1024
-app=FastAPI(title="R7S DockStudio",version="0.3.1-alpha")
+app=FastAPI(title="R7S DockStudio",version="0.3.2-alpha")
 processes={}; lock=threading.Lock()
 
 class Settings(BaseModel):
@@ -101,7 +101,7 @@ def read_state(p):
 @app.get("/api/system")
 def system():
     d=shutil.disk_usage(DATA)
-    return {"version":"0.3.1-alpha","dependencies":capabilities(),"cpu":os.cpu_count(),"data_dir":str(DATA),"free_bytes":d.free}
+    return {"version":"0.3.2-alpha","dependencies":capabilities(),"cpu":os.cpu_count(),"data_dir":str(DATA),"free_bytes":d.free}
 @app.get("/api/projects")
 def projects():
     out=[]

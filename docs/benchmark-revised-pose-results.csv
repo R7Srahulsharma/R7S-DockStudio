@@ -1,0 +1,25 @@
+case,engine,mode,seed,rank1_score_kcal_mol,rank1_rmsd_A,top5_min_rmsd_A,rank1_hit,top5_hit,pose_count,candidate_pocket_count,p2rank_candidates,first_p2rank_center_within_4A_rank,runtime_s_whole_job,provenance
+3ERT,vina,known_site,42,-9.657,1.25,1.25,True,True,10,1,0,,495.3,transcribed from maintainer-supplied revised benchmark terminal CSV
+3ERT,vina,known_site,104771,-9.675,1.266,1.085,True,True,9,1,0,,495.3,transcribed from maintainer-supplied revised benchmark terminal CSV
+3ERT,vina,known_site,209500,-9.682,1.26,1.235,True,True,10,1,0,,495.3,transcribed from maintainer-supplied revised benchmark terminal CSV
+3ERT,vina,blind,42,-9.663,1.276,1.276,True,True,50,5,2,1,2710.7,transcribed from maintainer-supplied revised benchmark terminal CSV
+3ERT,vina,blind,104771,-9.648,1.276,1.276,True,True,49,5,2,1,2710.7,transcribed from maintainer-supplied revised benchmark terminal CSV
+3ERT,vina,blind,209500,-9.637,1.279,1.279,True,True,49,5,2,1,2710.7,transcribed from maintainer-supplied revised benchmark terminal CSV
+2VCI,vina,known_site,42,-9.51,1.046,0.942,True,True,10,1,0,,895.4,transcribed from maintainer-supplied revised benchmark terminal CSV
+2VCI,vina,known_site,104771,-9.522,1.074,1.074,True,True,10,1,0,,895.4,transcribed from maintainer-supplied revised benchmark terminal CSV
+2VCI,vina,known_site,209500,-9.509,1.035,1.035,True,True,10,1,0,,895.4,transcribed from maintainer-supplied revised benchmark terminal CSV
+2VCI,vina,blind,42,-9.577,0.947,0.946,True,True,50,5,2,1,4388.0,transcribed from maintainer-supplied revised benchmark terminal CSV
+2VCI,vina,blind,104771,-9.559,0.947,0.947,True,True,49,5,2,1,4388.0,transcribed from maintainer-supplied revised benchmark terminal CSV
+2VCI,vina,blind,209500,-9.533,0.989,0.989,True,True,49,5,2,1,4388.0,transcribed from maintainer-supplied revised benchmark terminal CSV
+3ERT,ad4,known_site,42,-10.38,1.761,1.307,True,True,20,1,0,,761.5,transcribed from maintainer-supplied revised benchmark terminal CSV
+3ERT,ad4,known_site,104771,-10.32,1.436,1.232,True,True,20,1,0,,761.5,transcribed from maintainer-supplied revised benchmark terminal CSV
+3ERT,ad4,known_site,209500,-10.29,1.356,1.328,True,True,20,1,0,,761.5,transcribed from maintainer-supplied revised benchmark terminal CSV
+3ERT,ad4,blind,42,-10.32,1.555,1.216,True,True,100,5,2,1,3770.0,transcribed from maintainer-supplied revised benchmark terminal CSV
+3ERT,ad4,blind,104771,-10.28,1.442,1.256,True,True,100,5,2,1,3770.0,transcribed from maintainer-supplied revised benchmark terminal CSV
+3ERT,ad4,blind,209500,-10.22,1.385,1.184,True,True,100,5,2,1,3770.0,transcribed from maintainer-supplied revised benchmark terminal CSV
+2VCI,ad4,known_site,42,-9.48,1.2,1.071,True,True,20,1,0,,970.1,transcribed from maintainer-supplied revised benchmark terminal CSV
+2VCI,ad4,known_site,104771,-9.42,1.224,1.155,True,True,20,1,0,,970.1,transcribed from maintainer-supplied revised benchmark terminal CSV
+2VCI,ad4,known_site,209500,-9.31,1.163,1.163,True,True,20,1,0,,970.1,transcribed from maintainer-supplied revised benchmark terminal CSV
+2VCI,ad4,blind,42,-9.4,1.165,1.098,True,True,100,5,2,1,4761.0,transcribed from maintainer-supplied revised benchmark terminal CSV
+2VCI,ad4,blind,104771,-9.18,1.194,1.194,True,True,100,5,2,1,4761.0,transcribed from maintainer-supplied revised benchmark terminal CSV
+2VCI,ad4,blind,209500,-8.95,1.144,1.144,True,True,100,5,2,1,4761.0,transcribed from maintainer-supplied revised benchmark terminal CSV
