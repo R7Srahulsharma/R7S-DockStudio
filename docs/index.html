@@ -1,39 +1,496 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
 <title>R7S DockStudio | Local molecular docking research software</title>
-<meta name="description" content="R7S DockStudio automates molecular docking, binding-site discovery and native AutoDock Vina and AutoDock4 result analysis on your own computer.">
+
+<meta name="description" content="R7S DockStudio is an open-source molecular docking research platform integrating AutoDock Vina, AutoDock4, automated receptor preparation, binding-site discovery and reproducible scientific analysis.">
+
 <link rel="canonical" href="https://r7srahulsharma.github.io/R7S-DockStudio/">
+
 <script>
 (function () {
-  try {
-    var url = new URL(window.location.href);
-    var tracking = Array.from(url.searchParams.keys()).filter(function (key) { return /^utm_/i.test(key); });
-    if (tracking.length) {
-      tracking.forEach(function (key) { url.searchParams.delete(key); });
-      window.history.replaceState(window.history.state, "", url.pathname + url.search + url.hash);
+    try {
+        var url = new URL(window.location.href);
+        var tracking = Array.from(url.searchParams.keys())
+            .filter(function (key) {
+                return /^utm_/i.test(key);
+            });
+
+        if (tracking.length) {
+            tracking.forEach(function (key) {
+                url.searchParams.delete(key);
+            });
+
+            window.history.replaceState(
+                window.history.state,
+                "",
+                url.pathname + url.search + url.hash
+            );
+        }
+    } catch (_) {
+        /* Keep the page usable if history replacement is unavailable. */
     }
-  } catch (_) { /* Keep the page usable if history replacement is unavailable. */ }
 })();
 </script>
+
 <style>
-:root{color-scheme:dark;--bg:#0b1420;--panel:#132333;--line:#273749;--fg:#eef5fb;--muted:#a7bcce;--accent:#4edbc3}*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,sans-serif;background:var(--bg);color:var(--fg)}main{max-width:1080px;margin:auto;padding:48px 24px 72px}nav{display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid var(--line);padding-bottom:20px}nav strong{letter-spacing:.04em}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}.hero{padding:68px 0 36px;max-width:780px}h1{font-size:clamp(38px,7vw,70px);line-height:1.05;letter-spacing:-.048em;margin:12px 0 24px}h2{margin-top:36px;letter-spacing:-.025em}p{color:var(--muted)}.version{font-size:13px;color:var(--accent)}.links{display:flex;flex-wrap:wrap;gap:12px;margin:25px 0}.primary,.secondary{display:inline-block;border-radius:9px;padding:12px 17px;font-weight:650}.primary{background:var(--accent);color:#0b1420}.secondary{border:1px solid var(--line)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:14px}.panel{background:var(--panel);border:1px solid var(--line);padding:21px;border-radius:12px}.panel h3{margin:0 0 6px;font-size:19px}.panel p{margin:0}pre{overflow:auto;padding:18px;background:#08101b;border:1px solid var(--line);border-radius:10px}footer{border-top:1px solid var(--line);margin-top:42px;padding-top:20px;color:var(--muted);font-size:14px}
+:root {
+    color-scheme: dark;
+    --bg: #0b1420;
+    --panel: #132333;
+    --line: #273749;
+    --fg: #eef5fb;
+    --muted: #a7bcce;
+    --accent: #4edbc3;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font: 16px/1.6 system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--fg);
+}
+
+main {
+    max-width: 1080px;
+    margin: auto;
+    padding: 48px 24px 72px;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 20px;
+}
+
+nav strong {
+    letter-spacing: .04em;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.hero {
+    padding: 68px 0 36px;
+    max-width: 780px;
+}
+
+h1 {
+    font-size: clamp(38px, 7vw, 70px);
+    line-height: 1.05;
+    letter-spacing: -.048em;
+    margin: 12px 0 24px;
+}
+
+h2 {
+    margin-top: 36px;
+    letter-spacing: -.025em;
+}
+
+p {
+    color: var(--muted);
+}
+
+.version {
+    font-size: 13px;
+    color: var(--accent);
+}
+
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 25px 0;
+}
+
+.primary,
+.secondary {
+    display: inline-block;
+    border-radius: 9px;
+    padding: 12px 17px;
+    font-weight: 650;
+    transition: background .2s, border-color .2s;
+}
+
+.primary {
+    background: var(--accent);
+    color: #0b1420;
+}
+
+.primary:hover {
+    background: #82e9d7;
+    text-decoration: none;
+}
+
+.secondary {
+    border: 1px solid var(--line);
+}
+
+.secondary:hover {
+    border-color: var(--accent);
+    text-decoration: none;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
+    gap: 14px;
+}
+
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 21px;
+    border-radius: 12px;
+}
+
+.panel h3 {
+    margin: 0 0 6px;
+    font-size: 19px;
+}
+
+.panel p {
+    margin: 0;
+}
+
+.metrics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 14px;
+    margin: 24px 0;
+}
+
+.metric {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.metric strong {
+    display: block;
+    color: var(--accent);
+    font-size: 30px;
+    line-height: 1.3;
+}
+
+.metric span {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+.download-note {
+    font-size: 14px;
+}
+
+pre {
+    overflow: auto;
+    padding: 18px;
+    background: #08101b;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+}
+
+footer {
+    border-top: 1px solid var(--line);
+    margin-top: 42px;
+    padding-top: 20px;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    main {
+        padding: 24px 18px 48px;
+    }
+
+    .hero {
+        padding-top: 42px;
+    }
+
+    .links a {
+        width: 100%;
+        text-align: center;
+    }
+}
 </style>
-</head><body><main>
-<nav><strong>R7S DockStudio</strong><a href="https://github.com/R7Srahulsharma/R7S-DockStudio">Repository</a></nav>
-<section class="hero"><span class="version">v0.3.2-alpha · Research software</span><h1>Molecular docking on your own computer.</h1><p>Automate receptor preparation, binding-site discovery, native AutoDock Vina and AutoDock4 calculations, molecular visualization and reproducible research exports.</p><div class="links"><a class="primary" href="https://github.com/R7Srahulsharma/R7S-DockStudio/releases">Download releases</a><a class="secondary" href="https://github.com/R7Srahulsharma/R7S-DockStudio/blob/main/docs/INSTALLATION.md">Installation guide</a></div></section>
-<section class="grid">
-<div class="panel"><h3>Native engines</h3><p>Independent Vina and AutoDock4 calculations with original DLG, GLG, grid maps and parameter files.</p></div>
-<div class="panel"><h3>Automatic preparation</h3><p>Reviewed ligand chemistry, receptor diagnostics, bounded pocket screening and configurable search modes.</p></div>
-<div class="panel"><h3>Pose analysis</h3><p>Coordinate-based molecular viewer, residue contacts, geometric hydrogen-bond candidates and reference redocking.</p></div>
-<div class="panel"><h3>Reproducible exports</h3><p>Native output integrity audit, recorded settings, seeds, per-run energies and grouped ZIP downloads.</p></div>
+</head>
+
+<body>
+<main>
+
+<!-- Navigation -->
+
+<nav>
+    <strong>R7S DockStudio</strong>
+
+    <a href="https://github.com/R7Srahulsharma/R7S-DockStudio">
+        Repository
+    </a>
+</nav>
+
+<!-- Main introduction and download -->
+
+<section class="hero">
+
+    <span class="version">
+        v0.3.2-alpha · Open-source research software
+    </span>
+
+    <h1>Molecular docking on your own computer.</h1>
+
+    <p>
+        Automate receptor preparation, binding-site discovery,
+        native AutoDock Vina and AutoDock4 calculations,
+        molecular visualization and reproducible research exports.
+    </p>
+
+    <div class="links">
+
+        <a class="primary"
+           href="https://github.com/R7Srahulsharma/R7S-DockStudio/releases/download/v0.3.2-alpha/R7S-DockStudio-v0.3.2-alpha.zip">
+            Download v0.3.2-alpha ZIP
+        </a>
+
+        <a class="secondary"
+           href="https://github.com/R7Srahulsharma/R7S-DockStudio/releases/tag/v0.3.2-alpha">
+            Release details
+        </a>
+
+        <a class="secondary"
+           href="https://github.com/R7Srahulsharma/R7S-DockStudio/blob/main/docs/INSTALLATION.md">
+            Installation guide
+        </a>
+
+    </div>
+
+    <p class="download-note">
+        Free and open-source · MIT License · Ubuntu 24.04 / Windows WSL2
+    </p>
+
+    <p class="download-note">
+        Download not starting?
+        <a href="https://github.com/R7Srahulsharma/R7S-DockStudio/releases">
+            Browse all releases
+        </a>.
+    </p>
+
 </section>
-<h2>Install locally</h2><p>Target platform: Ubuntu 24.04 or Windows with WSL2, Python 3.12. Extract or clone the release into your Linux home directory, then follow the full installation guide for system prerequisites.</p>
+
+<!-- Core functionality -->
+
+<section class="grid">
+
+    <div class="panel">
+        <h3>Native engines</h3>
+        <p>
+            Independent Vina and AutoDock4 calculations
+            with original DLG, GLG, grid maps
+            and parameter files where applicable.
+        </p>
+    </div>
+
+    <div class="panel">
+        <h3>Automatic preparation</h3>
+        <p>
+            Reviewed ligand chemistry, receptor diagnostics,
+            bounded pocket screening, structural repair
+            and configurable search modes.
+        </p>
+    </div>
+
+    <div class="panel">
+        <h3>Pose analysis</h3>
+        <p>
+            Coordinate-based molecular viewer, residue contacts,
+            geometric hydrogen-bond candidates
+            and reference redocking.
+        </p>
+    </div>
+
+    <div class="panel">
+        <h3>Reproducible exports</h3>
+        <p>
+            Native output integrity audit, recorded settings,
+            seeds, per-run energies and grouped ZIP downloads.
+        </p>
+    </div>
+
+</section>
+
+<!-- Scientific validation -->
+
+<h2>Preliminary scientific validation</h2>
+
+<p>
+    The v0.3.2-alpha release includes a revised scientific
+    pose-recovery pilot using two experimentally determined
+    reference complexes: 3ERT and 2VCI.
+</p>
+
+<section class="metrics">
+
+    <div class="metric">
+        <strong>24/24</strong>
+        <span>Successful repeated rank-one pose evaluations</span>
+    </div>
+
+    <div class="metric">
+        <strong>1.236 Å</strong>
+        <span>Mean heavy-atom RMSD</span>
+    </div>
+
+    <div class="metric">
+        <strong>8/8</strong>
+        <span>Selected native score agreement checks</span>
+    </div>
+
+    <div class="metric">
+        <strong>26/26</strong>
+        <span>Terminal repair regression tests</span>
+    </div>
+
+</section>
+
+<p>
+    All 24 repeated case-seed evaluations recovered the
+    experimental ligand pose within 2 Å at rank one across
+    both docking engines and both known-site and blind modes.
+</p>
+
+<p>
+    Eight selected native docking score checks matched exactly.
+    Clean installation and native docking smoke tests also passed
+    on Ubuntu/WSL2.
+</p>
+
+<p>
+    These are repeated evaluations on two independent complexes,
+    not independent large-scale validation or evidence of
+    universal docking accuracy.
+</p>
+
+<div class="links">
+
+    <a class="secondary"
+       href="https://github.com/R7Srahulsharma/R7S-DockStudio/blob/main/docs/R7S-DockStudio-Scientific-Pilot-Validation.md">
+        Read scientific validation report
+    </a>
+
+    <a class="secondary"
+       href="https://github.com/R7Srahulsharma/R7S-DockStudio/blob/main/docs/benchmark-revised-pose-results.csv">
+        View benchmark data
+    </a>
+
+</div>
+
+<!-- Installation -->
+
+<h2>Install locally</h2>
+
+<p>
+    Target platform: Ubuntu 24.04 or Windows with WSL2,
+    using Python 3.12.
+</p>
+
+<p>
+    Download and extract the release into your Linux home
+    directory. Rename the extracted application folder to
+    R7S-DockStudio for a fresh installation, then follow
+    the full installation guide for system prerequisites.
+    Existing users should follow the update instructions
+    rather than overwrite their installation.
+</p>
+
 <pre>cd ~/R7S-DockStudio
 bash install-wsl.sh --with-ad4
 bash start-local.sh</pre>
-<p>Open <a href="http://127.0.0.1:8765">http://127.0.0.1:8765</a> on your device. This documentation page does not run the docking server or receive molecular files.</p>
-<h2>Preliminary scientific validation</h2><p>In a revised two-complex pilot (3ERT and 2VCI), 24/24 repeated case-seed evaluations recovered the experimental rank-one pose within 2 Å (mean RMSD 1.236 Å). Eight selected native score checks matched exactly. These are repeated evaluations on two complexes, not independent large-scale validation.</p><p><a href="https://github.com/R7Srahulsharma/R7S-DockStudio/blob/main/docs/R7S-DockStudio-Scientific-Pilot-Validation.md">Read the scientific pilot report and limitations</a></p><h2>Scientific scope</h2><p>DockStudio is a research alpha, not a validated affinity predictor. Calculated scores and pose predictions must be independently reviewed. No clinical use is implied.</p>
-<footer>R7S DockStudio · Rahul Sharma · MIT-licensed local computational research software. <a href="https://github.com/R7Srahulsharma/R7S-DockStudio/blob/main/docs/USER-GUIDE.md">User guide</a></footer>
-</main></body></html>
+
+<p>
+    Open
+    <a href="http://127.0.0.1:8765">
+        http://127.0.0.1:8765
+    </a>
+    in your browser.
+</p>
+
+<p>
+    The docking server runs locally on your computer.
+    This public documentation website does not run the
+    docking server or receive molecular files.
+</p>
+
+<div class="links">
+
+    <a class="secondary"
+       href="https://github.com/R7Srahulsharma/R7S-DockStudio/blob/main/docs/INSTALLATION.md">
+        Full installation instructions
+    </a>
+
+    <a class="secondary"
+       href="https://github.com/R7Srahulsharma/R7S-DockStudio/blob/main/docs/USER-GUIDE.md">
+        User guide
+    </a>
+
+</div>
+
+<!-- Scientific limitations -->
+
+<h2>Scientific scope</h2>
+
+<p>
+    DockStudio is a research alpha, not a validated
+    binding-affinity predictor. Calculated docking scores,
+    structural repairs and pose predictions must be
+    independently reviewed.
+    No clinical use is implied.
+</p>
+
+<!-- Footer -->
+
+<footer>
+
+    R7S DockStudio · Developed by Rahul Sharma ·
+    MIT-licensed local computational research software.
+
+    <p>
+        <a href="https://github.com/R7Srahulsharma/R7S-DockStudio">
+            GitHub Repository
+        </a>
+
+        &nbsp;·&nbsp;
+
+        <a href="https://github.com/R7Srahulsharma/R7S-DockStudio/releases">
+            All Releases
+        </a>
+
+        &nbsp;·&nbsp;
+
+        <a href="https://github.com/R7Srahulsharma/R7S-DockStudio/issues">
+            Report an Issue
+        </a>
+    </p>
+
+</footer>
+
+</main>
+</body>
+</html>
