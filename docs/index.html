@@ -22,19 +22,18 @@
 </style>
 </head><body><main>
 <nav><strong>R7S DockStudio</strong><a href="https://github.com/R7Srahulsharma/R7S-DockStudio">Repository</a></nav>
-<section class="hero"><span class="version">v0.3.1-alpha · Research software</span><h1>Molecular docking on your own computer.</h1><p>Automate receptor preparation, binding-site discovery, native AutoDock Vina and AutoDock4 calculations, molecular visualization and reproducible research exports.</p><div class="links"><a class="primary" href="https://github.com/R7Srahulsharma/R7S-DockStudio/releases/download/v0.3.1-alpha/R7S-DockStudio-v0.3.1-alpha.zip">Download v0.3.1-alpha ZIP</a><a class="secondary" href="https://github.com/R7Srahulsharma/R7S-DockStudio/releases/tag/v0.3.1-alpha">Release details</a><a class="secondary" href="https://github.com/R7Srahulsharma/R7S-DockStudio/blob/main/docs/INSTALLATION.md">Installation guide</a></div></section>
+<section class="hero"><span class="version">v0.3.2-alpha · Research software</span><h1>Molecular docking on your own computer.</h1><p>Automate receptor preparation, binding-site discovery, native AutoDock Vina and AutoDock4 calculations, molecular visualization and reproducible research exports.</p><div class="links"><a class="primary" href="https://github.com/R7Srahulsharma/R7S-DockStudio/releases">Download releases</a><a class="secondary" href="https://github.com/R7Srahulsharma/R7S-DockStudio/blob/main/docs/INSTALLATION.md">Installation guide</a></div></section>
 <section class="grid">
 <div class="panel"><h3>Native engines</h3><p>Independent Vina and AutoDock4 calculations with original DLG, GLG, grid maps and parameter files.</p></div>
 <div class="panel"><h3>Automatic preparation</h3><p>Reviewed ligand chemistry, receptor diagnostics, bounded pocket screening and configurable search modes.</p></div>
 <div class="panel"><h3>Pose analysis</h3><p>Coordinate-based molecular viewer, residue contacts, geometric hydrogen-bond candidates and reference redocking.</p></div>
 <div class="panel"><h3>Reproducible exports</h3><p>Native output integrity audit, recorded settings, seeds, per-run energies and grouped ZIP downloads.</p></div>
 </section>
-<p>Download not starting? Use the <a href="https://github.com/R7Srahulsharma/R7S-DockStudio/blob/main/R7S-DockStudio-v0.3.1-alpha.zip">repository ZIP copy</a> and select the download button.</p>
 <h2>Install locally</h2><p>Target platform: Ubuntu 24.04 or Windows with WSL2, Python 3.12. Extract or clone the release into your Linux home directory, then follow the full installation guide for system prerequisites.</p>
 <pre>cd ~/R7S-DockStudio
 bash install-wsl.sh --with-ad4
 bash start-local.sh</pre>
 <p>Open <a href="http://127.0.0.1:8765">http://127.0.0.1:8765</a> on your device. This documentation page does not run the docking server or receive molecular files.</p>
-<h2>Scientific scope</h2><p>DockStudio is a research alpha, not a validated affinity predictor. Calculated scores and pose predictions must be independently reviewed. No clinical use is implied.</p>
+<h2>Preliminary scientific validation</h2><p>In a revised two-complex pilot (3ERT and 2VCI), 24/24 repeated case-seed evaluations recovered the experimental rank-one pose within 2 Å (mean RMSD 1.236 Å). Eight selected native score checks matched exactly. These are repeated evaluations on two complexes, not independent large-scale validation.</p><p><a href="https://github.com/R7Srahulsharma/R7S-DockStudio/blob/main/docs/R7S-DockStudio-Scientific-Pilot-Validation.md">Read the scientific pilot report and limitations</a></p><h2>Scientific scope</h2><p>DockStudio is a research alpha, not a validated affinity predictor. Calculated scores and pose predictions must be independently reviewed. No clinical use is implied.</p>
 <footer>R7S DockStudio · Rahul Sharma · MIT-licensed local computational research software. <a href="https://github.com/R7Srahulsharma/R7S-DockStudio/blob/main/docs/USER-GUIDE.md">User guide</a></footer>
 </main></body></html>

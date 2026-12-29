@@ -2,7 +2,7 @@
 
 Local-first molecular docking and structure analysis for computational chemistry, structural bioinformatics and drug-discovery research.
 
-**Version 0.3.1-alpha · MIT License · Developer and project owner: Rahul Sharma**
+**Version 0.3.2-alpha · MIT License · Developer and project owner: Rahul Sharma**
 
 R7S DockStudio automates preparation, binding-site discovery, native-engine docking, comparative analysis and reproducible research exports. It runs on your computer. No remote compute service, subscription, or API key is required.
 
@@ -27,12 +27,18 @@ Supported target: Ubuntu 24.04 (x86-64), including Windows 10/11 with WSL2, Pyth
 3. In your normal browser open **http://127.0.0.1:8765**. Keep the terminal running and check **Settings → Local engine diagnostics**.
 4. Upload one receptor and one ligand, choose engine and calculation mode, start docking, and inspect **Analysis studio** and **Research files**.
 
-See [installation for new users](docs/INSTALLATION.md), [how to use DockStudio](docs/USER-GUIDE.md), [release notes](RELEASE-NOTES.md), and [validation records](docs/VALIDATION-0.3.0.md).
+See [installation for new users](docs/INSTALLATION.md), [how to use DockStudio](docs/USER-GUIDE.md), [release notes](RELEASE-NOTES.md), and [scientific pilot validation](docs/R7S-DockStudio-Scientific-Pilot-Validation.md) and [earlier software validation](docs/VALIDATION-0.3.0.md).
+
+## Preliminary scientific validation
+
+The revised receptor-repair pilot used two experimental complexes (3ERT and 2VCI), two native engines, known-site and blind modes, and three seeds per mode. All 24 repeated case-seed evaluations recovered the crystal pose at rank one within 2.0 Å (mean 1.236 Å). Eight prepared-receptor hashes and eight selected native score comparisons matched; four selected AD4 attempts recovered 80/80 runs with required native files present. Fresh preparation passed for all three pilot structures (including 1IEP); 26 terminal-repair regression tests passed in the maintainer's validation. These results do **not** represent 24 independent complexes or validate affinity. Previous preparation and pose-recovery failures are retained in the [full scientific report](docs/R7S-DockStudio-Scientific-Pilot-Validation.md).
+
+The maintainer also completed a separate clean WSL2 installation and the native dual-engine execution smoke test. See [release package checks](docs/RELEASE-PACKAGE-CHECKS.md).
 
 ## Research functions
 
 - Native AutoDock Vina and AutoDock4/AutoGrid4, with independent scoring. Vina Python backend supported.
-- Receptor PDB, PDBQT and single-model mmCIF. Conservative preparation, reviewed chain selection, hetero-group handling, structural repair fallback and preparation diagnostics.
+- Receptor PDB, PDBQT and single-model mmCIF. Conservative preparation, reviewed chain selection, hetero-group handling, structural repair fallback and preparation diagnostics. For a narrow verified N-only C-terminal fragment case, the workflow can remove the incomplete fragment, repair side chains, model OXT and verify retained coordinates and parameters. Ambiguous backbone deficiencies require review.
 - Ligand PDBQT, SDF, MOL, MOL2, PDB, SMILES or InChI. PDB chemistry preview requires an authoritative template SMILES or explicitly hydrogenated 3D input plus reviewed inferred chemistry. PDBQT input retained unchanged.
 - Automated bounded multi-pocket search (P2Rank when available; labelled geometric fallback), native-site and manual-grid modes.
 - Quick, Standard, Advanced, Research and Custom modes; independent seeds and repeatability statistics.
